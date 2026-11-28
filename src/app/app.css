@@ -333,3 +333,69 @@ footer {
     width: 50%;
   }
 }
+/* Przyciski akcji */
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edit-button,
+.save-button,
+.cancel-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-button {
+  color: var(--accent);
+  background: transparent;
+}
+
+.edit-button:hover {
+  background: var(--surface);
+}
+
+.save-button {
+  background: #16a34a;
+  color: white;
+}
+
+.save-button:hover {
+  background: #15803d;
+}
+
+.cancel-button {
+  background: #ef4444;
+  color: white;
+}
+
+.cancel-button:hover {
+  background: #dc2626;
+}
+
+/* Pole edycji */
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.edit-input:focus {
+  box-shadow: 0 0 0 2px var(--accent);
+}

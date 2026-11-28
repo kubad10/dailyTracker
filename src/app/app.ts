@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -33,6 +32,14 @@ export class App implements OnInit {
 
   newTask = '';
   newHabit = '';
+
+  // Edytowanie zadań
+  editingTaskId: number | null = null;
+  editingTaskTitle = '';
+
+  // Edytowanie nawyków
+  editingHabitId: number | null = null;
+  editingHabitTitle = '';
 
   darkMode = true;
 
@@ -107,17 +114,23 @@ export class App implements OnInit {
 
   loadDay(): void {
     if (!this.selectedDate) return;
+
+    this.cancelTaskEdit();
+    this.cancelHabitEdit();
+
     this.ensureDay();
   }
 
   goToToday(): void {
     this.selectedDate = this.today;
-    this.ensureDay();
+    this.loadDay();
   }
 
   get isToday(): boolean {
     return this.selectedDate === this.today;
   }
+
+  // ZADANIA
 
   addTask(): void {
     const title = this.newTask.trim();
@@ -143,8 +156,37 @@ export class App implements OnInit {
     this.currentDay.tasks =
       this.currentDay.tasks.filter(task => task.id !== id);
 
+    if (this.editingTaskId === id) {
+      this.cancelTaskEdit();
+    }
+
     this.save();
   }
+
+  editTask(task: Task): void {
+    this.cancelHabitEdit();
+
+    this.editingTaskId = task.id;
+    this.editingTaskTitle = task.title;
+  }
+
+  saveTaskEdit(task: Task): void {
+    const title = this.editingTaskTitle.trim();
+
+    if (!title) return;
+
+    task.title = title;
+
+    this.cancelTaskEdit();
+    this.save();
+  }
+
+  cancelTaskEdit(): void {
+    this.editingTaskId = null;
+    this.editingTaskTitle = '';
+  }
+
+  // NAWYKI
 
   addHabit(): void {
     const title = this.newHabit.trim();
@@ -170,8 +212,37 @@ export class App implements OnInit {
     this.currentDay.habits =
       this.currentDay.habits.filter(habit => habit.id !== id);
 
+    if (this.editingHabitId === id) {
+      this.cancelHabitEdit();
+    }
+
     this.save();
   }
+
+  editHabit(habit: Habit): void {
+    this.cancelTaskEdit();
+
+    this.editingHabitId = habit.id;
+    this.editingHabitTitle = habit.title;
+  }
+
+  saveHabitEdit(habit: Habit): void {
+    const title = this.editingHabitTitle.trim();
+
+    if (!title) return;
+
+    habit.title = title;
+
+    this.cancelHabitEdit();
+    this.save();
+  }
+
+  cancelHabitEdit(): void {
+    this.editingHabitId = null;
+    this.editingHabitTitle = '';
+  }
+
+  // STATYSTYKI
 
   get completedTasks(): number {
     return this.currentDay.tasks.filter(t => t.completed).length;
@@ -197,6 +268,8 @@ export class App implements OnInit {
       (this.completedItems / this.totalItems) * 100
     );
   }
+
+  // HISTORIA
 
   get history(): { date: string; progress: number }[] {
     return Object.entries(this.days)
