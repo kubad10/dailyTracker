@@ -34,6 +34,8 @@ export class App implements OnInit {
   newTask = '';
   newHabit = '';
 
+  darkMode = true;
+
   days: Record<string, DayData> = {};
 
   ngOnInit(): void {
@@ -47,6 +49,12 @@ export class App implements OnInit {
       }
     }
 
+    const savedTheme = localStorage.getItem('daily-tracker-theme');
+
+    if (savedTheme !== null) {
+      this.darkMode = savedTheme === 'dark';
+    }
+
     this.ensureDay();
   }
 
@@ -58,6 +66,15 @@ export class App implements OnInit {
     const day = String(date.getDate()).padStart(2, '0');
 
     return `${year}-${month}-${day}`;
+  }
+
+  toggleTheme(): void {
+    this.darkMode = !this.darkMode;
+
+    localStorage.setItem(
+      'daily-tracker-theme',
+      this.darkMode ? 'dark' : 'light'
+    );
   }
 
   ensureDay(): void {
@@ -88,20 +105,16 @@ export class App implements OnInit {
     );
   }
 
-  // Wczytywanie wybranego dnia
   loadDay(): void {
     if (!this.selectedDate) return;
-
     this.ensureDay();
   }
 
-  // Powrót do dzisiejszego dnia
   goToToday(): void {
     this.selectedDate = this.today;
     this.ensureDay();
   }
 
-  // Sprawdzenie, czy wybrany dzień jest dzisiaj
   get isToday(): boolean {
     return this.selectedDate === this.today;
   }
@@ -185,7 +198,6 @@ export class App implements OnInit {
     );
   }
 
-  // Historia zapisanych dni
   get history(): { date: string; progress: number }[] {
     return Object.entries(this.days)
       .map(([date, data]) => {
