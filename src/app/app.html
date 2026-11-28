@@ -1,1 +1,148 @@
-<p>Dziala</p>
+
+<div class="container">
+
+  <header>
+    <div>
+      <h1>DailyFlow</h1>
+      <p>Your daily productivity tracker</p>
+    </div>
+
+    <input
+      type="date"
+      [(ngModel)]="selectedDate"
+      (ngModelChange)="changeDate()"
+    />
+  </header>
+
+  <section class="welcome">
+    <h2>Good day!</h2>
+    <p>Make today count. One step at a time.</p>
+  </section>
+
+  <section class="stats">
+
+    <div class="card">
+      <span>Completed tasks</span>
+      <h2>{{ completedTasks }}/{{ currentDay.tasks.length }}</h2>
+    </div>
+
+    <div class="card">
+      <span>Daily progress</span>
+      <h2>{{ progress }}%</h2>
+    </div>
+
+  </section>
+
+  <section class="progress-section">
+    <div class="progress-info">
+      <span>Today's progress</span>
+      <span>{{ progress }}%</span>
+    </div>
+
+    <div class="progress-bar">
+      <div
+        class="progress-fill"
+        [style.width.%]="progress">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+
+    <h2>Today's tasks</h2>
+
+    <form (ngSubmit)="addTask()" class="add-form">
+      <input
+        type="text"
+        name="newTask"
+        [(ngModel)]="newTask"
+        placeholder="Add a new task..."
+      />
+
+      <button type="submit">+</button>
+    </form>
+
+    <div class="list">
+
+      @for (task of currentDay.tasks; track task.id) {
+        <div class="list-item">
+
+          <label class="item-label">
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="toggleTask(task)"
+            />
+
+            <span [class.completed]="task.completed">
+              {{ task.title }}
+            </span>
+          </label>
+
+          <button
+            class="delete"
+            (click)="deleteTask(task.id)">
+            ×
+          </button>
+
+        </div>
+      } @empty {
+        <p class="empty">No tasks yet. Add your first task!</p>
+      }
+
+    </div>
+
+  </section>
+
+  <section class="section">
+
+    <h2>Daily habits</h2>
+
+    <form (ngSubmit)="addHabit()" class="add-form">
+      <input
+        type="text"
+        name="newHabit"
+        [(ngModel)]="newHabit"
+        placeholder="Add a new habit..."
+      />
+
+      <button type="submit">+</button>
+    </form>
+
+    <div class="habits-grid">
+
+      @for (habit of currentDay.habits; track habit.id) {
+        <div class="habit-card">
+
+          <label class="item-label">
+            <input
+              type="checkbox"
+              [checked]="habit.completed"
+              (change)="toggleHabit(habit)"
+            />
+
+            <span [class.completed]="habit.completed">
+              {{ habit.title }}
+            </span>
+          </label>
+
+          <button
+            class="delete"
+            (click)="deleteHabit(habit.id)">
+            ×
+          </button>
+
+        </div>
+      } @empty {
+        <p class="empty">No habits yet.</p>
+      }
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>DailyFlow · Make every day count.</p>
+  </footer>
+
+</div>
