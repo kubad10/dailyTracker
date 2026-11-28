@@ -7,16 +7,30 @@
       <p>Your daily productivity tracker</p>
     </div>
 
-    <input
-      type="date"
-      [(ngModel)]="selectedDate"
-      (ngModelChange)="changeDate()"
-    />
+    <div class="date-controls">
+      <input
+        type="date"
+        [(ngModel)]="selectedDate"
+        [max]="today"
+        (ngModelChange)="loadDay()"
+      />
+
+      <button
+        class="today-button"
+        (click)="goToToday()">
+        Today
+      </button>
+    </div>
   </header>
 
   <section class="welcome">
-    <h2>Good day!</h2>
-    <p>Make today count. One step at a time.</p>
+    <h2>{{ isToday ? 'Good day!' : 'Your progress' }}</h2>
+    <p>
+      {{ isToday
+        ? 'Make today count. One step at a time.'
+        : 'Viewing progress from ' + selectedDate
+      }}
+    </p>
   </section>
 
   <section class="stats">
@@ -35,7 +49,7 @@
 
   <section class="progress-section">
     <div class="progress-info">
-      <span>Today's progress</span>
+      <span>Daily progress</span>
       <span>{{ progress }}%</span>
     </div>
 
@@ -87,7 +101,7 @@
 
         </div>
       } @empty {
-        <p class="empty">No tasks yet. Add your first task!</p>
+        <p class="empty">No tasks yet.</p>
       }
 
     </div>
@@ -138,6 +152,39 @@
       }
 
     </div>
+
+  </section>
+
+  <section class="section history-section">
+
+    <h2>Progress history</h2>
+    <p class="history-description">
+      Select a day to view its saved progress.
+    </p>
+
+    @for (day of history; track day.date) {
+      <div class="history-item">
+
+        <button
+          class="history-date"
+          (click)="loadHistoryDate(day.date)">
+          {{ day.date }}
+        </button>
+
+        <div class="history-progress">
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="day.progress">
+            </div>
+          </div>
+          <span>{{ day.progress }}%</span>
+        </div>
+
+      </div>
+    } @empty {
+      <p class="empty">No history available.</p>
+    }
 
   </section>
 

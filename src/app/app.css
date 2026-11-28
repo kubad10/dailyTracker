@@ -35,6 +35,12 @@ header p {
   margin-top: 5px;
 }
 
+.date-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 input[type="date"],
 .add-form input {
   background: #1e293b;
@@ -42,6 +48,13 @@ input[type="date"],
   border: 1px solid #334155;
   border-radius: 8px;
   padding: 12px;
+}
+
+.today-button {
+  background: #0284c7;
+  color: white;
+  padding: 12px 16px;
+  font-size: 14px;
 }
 
 .welcome {
@@ -190,6 +203,45 @@ button {
   padding: 10px 0;
 }
 
+.history-description {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.history-date {
+  background: transparent;
+  color: #38bdf8;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.history-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 45%;
+}
+
+.history-progress .progress-bar {
+  flex: 1;
+}
+
+.history-progress span {
+  min-width: 40px;
+  text-align: right;
+  font-size: 13px;
+}
+
 footer {
   text-align: center;
   color: #64748b;
@@ -202,11 +254,24 @@ footer {
     flex-direction: column;
   }
 
+  .date-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
   .habits-grid {
     grid-template-columns: 1fr;
   }
 
   .container {
     padding: 20px 12px;
+  }
+
+  .history-item {
+    gap: 10px;
+  }
+
+  .history-progress {
+    width: 50%;
   }
 }

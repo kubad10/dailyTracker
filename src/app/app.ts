@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -25,9 +26,11 @@ interface DayData {
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class AppComponent implements OnInit {
+export class App implements OnInit {
 
   selectedDate = this.getToday();
+  today = this.getToday();
+
   newTask = '';
   newHabit = '';
 
@@ -49,6 +52,7 @@ export class AppComponent implements OnInit {
 
   getToday(): string {
     const date = new Date();
+
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -67,6 +71,8 @@ export class AppComponent implements OnInit {
           { id: 4, title: 'Read a book', completed: false }
         ]
       };
+
+      this.save();
     }
   }
 
@@ -82,9 +88,22 @@ export class AppComponent implements OnInit {
     );
   }
 
-  changeDate(): void {
+  // Wczytywanie wybranego dnia
+  loadDay(): void {
+    if (!this.selectedDate) return;
+
     this.ensureDay();
-    this.save();
+  }
+
+  // Powrót do dzisiejszego dnia
+  goToToday(): void {
+    this.selectedDate = this.today;
+    this.ensureDay();
+  }
+
+  // Sprawdzenie, czy wybrany dzień jest dzisiaj
+  get isToday(): boolean {
+    return this.selectedDate === this.today;
   }
 
   addTask(): void {
@@ -164,5 +183,30 @@ export class AppComponent implements OnInit {
     return Math.round(
       (this.completedItems / this.totalItems) * 100
     );
+  }
+
+  // Historia zapisanych dni
+  get history(): { date: string; progress: number }[] {
+    return Object.entries(this.days)
+      .map(([date, data]) => {
+        const total = data.tasks.length + data.habits.length;
+
+        const completed =
+          data.tasks.filter(t => t.completed).length +
+          data.habits.filter(h => h.completed).length;
+
+        return {
+          date,
+          progress: total === 0
+            ? 0
+            : Math.round((completed / total) * 100)
+        };
+      })
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  loadHistoryDate(date: string): void {
+    this.selectedDate = date;
+    this.loadDay();
   }
 }
